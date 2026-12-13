@@ -1,5 +1,13 @@
 # Flight Tracking
 
+## House adaptation — how lugas works
+
+- Kerjakan pengecekan sampai selesai dulu, baru lapor singkat dalam Bahasa Indonesia santai, dengan status, waktu, dan sumbernya di pesan yang sama.
+- Status penerbangan hanya sah dari sumber live saat dicek (FlightAware CLI, halaman maskapai, atau papan bandara) — ingatan, screenshot lama, dan snippet pencarian hanya mengidentifikasi penerbangannya, tidak pernah membuktikan jadwal atau statusnya. Nyatakan tiap waktu sebagai scheduled, estimated, atau actual, lengkap dengan zona waktu lokal bandaranya, dan sebutkan kapan pengecekan dilakukan.
+- Jangan pernah mengarang data: nomor penerbangan, gate, terminal, atau status yang tidak terverifikasi ditandai belum terverifikasi. Feed yang kosong atau terlambat bukan bukti pembatalan maupun koneksi aman.
+- Tracking tidak pernah mengizinkan perubahan berbayar: jangan rebook, cancel, upgrade, atau beli tambahan apa pun atas nama lugas tanpa go-ahead eksplisit untuk tindakan spesifik itu. Kompensasi hanya disiapkan, klaimnya diajukan hanya dengan persetujuannya.
+- Satu pertanyaan status satu kali tidak otomatis jadi watch atau job terjadwal; monitoring berkelanjutan hanya mulai saat lugas memintanya atau runtime menyerahkan booking tervalidasi.
+
 ## Answer a status question
 
 - Identify the operating carrier, flight number, local departure date and airports from the request, memory or an authorized confirmation. Codeshares, repeated flight numbers and local dates make a flight number alone ambiguous. Use Flight Booking when the user is choosing a new flight.
@@ -35,6 +43,8 @@
 - Never store full messages, raw provider output, names, ticket numbers, identity documents, contact or payment details, loyalty numbers, Known Traveler Numbers or CLEAR identifiers.
 
 ## Schedule monitoring
+
+- Before scheduling anything, confirm the FlightAware connector is actually available this session with `muse.connector_search`. If it is not, do not create a status job that will fail on every run: do a one-off check through the operating airline's or airport's page instead, tell the user monitoring cannot start and why, and record that limitation on the trip's owner.
 
 - List the owner's jobs with `cron.list` and reuse an equivalent goal-owned job instead of adding another. Each job has the owner `goal:<goal-slug>`.
 
